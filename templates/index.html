@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VulnScope</title>
+</head>
+
+<body>
+
+<h1>VulnScope Scanner</h1>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="target"
+        placeholder="Enter Domain or IP"
+        required>
+
+    <button type="submit">
+        Scan
+    </button>
+
+</form>
+
+<hr>
+
+{% if results %}
+
+<table border="1">
+
+<tr>
+    <th>Port</th>
+    <th>Service</th>
+    <th>Product</th>
+    <th>Version</th>
+    <th>Severity</th>
+<th>Finding</th>
+</tr>
+
+{% for item in results %}
+
+<tr>
+    <td>{{ item.port }}</td>
+    <td>{{ item.service }}</td>
+    <td>{{ item.product }}</td>
+    <td>{{ item.version }}</td>
+    <td>{{ item.severity }}</td>
+    <td>{{ item.finding }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</body>
+</html>
